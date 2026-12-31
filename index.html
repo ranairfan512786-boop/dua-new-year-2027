@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Dua 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0; min-height:100vh;
+ font-family:Georgia,serif;
+ color:white;text-align:center;
+ background:linear-gradient(135deg,#190b35,#702c65,#d45c83);
+ overflow:hidden;
+}
+.page{
+ display:none;min-height:100vh;
+ padding:35px 20px;
+ flex-direction:column;
+ align-items:center;justify-content:center;
+ animation:appear 1s;
+}
+.page.active{display:flex}
+h1{font-size:clamp(35px,9vw,65px);color:#ffe5a5}
+h2{font-size:30px;color:#ffd8eb}
+p{font-size:20px;line-height:1.8;max-width:550px}
+button{
+ padding:14px 32px;border:1px solid #ffe5a5;
+ border-radius:30px;background:#ffcf8a;
+ color:#4c1945;font-size:17px;
+ font-weight:bold;margin-top:25px;
+ cursor:pointer;
+ box-shadow:0 0 20px #ffb5d4;
+}
+button:hover{transform:scale(1.08)}
+.flower{
+ position:fixed;top:-30px;
+ pointer-events:none;
+ animation:fall linear forwards;
+ z-index:5;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(600deg);opacity:.2}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.glow{font-size:55px;animation:pulse 1.5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.2);filter:drop-shadow(0 0 15px gold)}}
+.small{font-size:15px;color:#ffe3ed}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+ <div class="glow">✨🌸✨</div>
+ <h1>Happy New Year<br>2027!</h1>
+ <h2>Dua ❤️</h2>
+ <p>🎆🌷🎇</p>
+ <button onclick="nextPage()">Open Your Surprise ➜</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+ <div class="glow">🌹</div>
+ <h2>A New Beginning</h2>
+ <p>
+ Dear Dua,<br>
+ May this New Year bring new beginnings,
+ beautiful memories and endless reasons
+ to smile. May every day bring something
+ wonderful into your life.
+ </p>
+ <button onclick="nextPage()">Next Page ➜</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+ <div class="glow">🤲✨</div>
+ <h2>My Special Dua For You</h2>
+ <p>
+ May Allah bless you with good health,
+ peace, happiness and success.
+ May Allah accept your prayers,
+ fulfil your beautiful dreams
+ and keep you safe and happy always.
+ Ameen! ❤️
+ </p>
+ <button onclick="nextPage()">Next Page ➜</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+ <div class="glow">🌟</div>
+ <h2>May Your Dreams Come True</h2>
+ <p>
+ May your journey in 2027 be filled
+ with success and achievements.
+ May every challenge make you stronger
+ and every new morning bring fresh hope.
+ Keep shining, Dua! 🌸
+ </p>
+ <button onclick="nextPage()">Next Page ➜</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+ <div class="glow">💐</div>
+ <h2>A Beautiful Message</h2>
+ <p>
+ Dua, always remember that you deserve
+ beautiful moments, genuine happiness
+ and countless blessings.
+ Never stop believing in your dreams.
+ May your smile shine throughout 2027!
+ ❤️
+ </p>
+ <button onclick="nextPage()">One Last Surprise ➜</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+ <div class="glow">🎆💖🎆</div>
+ <h1>Once Again...</h1>
+ <h2>Happy New Year Dua!</h2>
+ <p>
+ May 2027 be your most beautiful
+ chapter yet! 🌹
+ <br><br>
+ Lots of happiness, blessings
+ and beautiful memories!
+ </p>
+ <div class="glow">🌸🎉🥳🌸</div>
+ <button onclick="restart()">Replay Your Surprise ↻</button>
+ <p class="small">Made with warm wishes for Dua ❤️</p>
+</section>
+
+<script>
+let current=1;
+
+function nextPage(){
+ document.getElementById("page"+current).classList.remove("active");
+ current++;
+ document.getElementById("page"+current).classList.add("active");
+ if(current===6) fireworks();
+}
+
+function restart(){
+ document.getElementById("page"+current).classList.remove("active");
+ current=1;
+ document.getElementById("page1").classList.add("active");
+}
+
+const flowers=["🌸","🌹","🌺","🌷","✨","💮","💕"];
+
+function createFlower(){
+ const f=document.createElement("div");
+ f.className="flower";
+ f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+ f.style.left=Math.random()*100+"vw";
+ f.style.fontSize=(15+Math.random()*25)+"px";
+ f.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),9000);
+}
+setInterval(createFlower,250);
+
+function fireworks(){
+ for(let i=0;i<35;i++){
+  setTimeout(()=>{
+   const f=document.createElement("div");
+   f.className="flower";
+   f.textContent=["🎆","✨","💖","🌟"][Math.floor(Math.random()*4)];
+   f.style.left=Math.random()*100+"vw";
+   f.style.top=Math.random()*70+"vh";
+   f.style.animationDuration="3s";
+   document.body.appendChild(f);
+   setTimeout(()=>f.remove(),3000);
+  },i*100);
+ }
+}
+</script>
+</body>
+</html>
